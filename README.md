@@ -1,3 +1,20 @@
+# Reproduction: TUI paints panes with libghostty's stock colors instead of the terminal theme
+
+Regression in `turbo@2.10.1` (vt100 → Ghostty migration, vercel/turborepo#13135).
+
+## Steps
+
+1. Use a terminal whose theme background is **not** pure black (any light theme, or a dark theme like `#20242F`).
+2. `npm install` (repo pins `turbo@^2.10.3-canary.8`)
+3. `npx turbo dev` (`"ui": "tui"` is set in `turbo.json`)
+4. Select a task in the list.
+
+**Expected (turbo ≤ 2.10.0):** the task pane has no background of its own — the terminal theme shows through.
+
+**Actual (2.10.1+):** the pane is painted opaque black `rgb(0,0,0)` with white default text — libghostty's stock default colors rendered as concrete RGB. To compare, run the same with `npx turbo@2.10.0 dev` (last pre-Ghostty release).
+
+---
+
 # Turborepo starter with shell commands
 
 This Turborepo starter is maintained by the Turborepo core team. This template is great for issue reproductions and exploring building task graphs without frameworks.
