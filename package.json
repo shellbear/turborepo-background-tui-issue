@@ -1,7 +1,8 @@
 {
-  "name": "my-turborepo",
-  "description": "A barebones Turborepo example for working with Task Graphs.",
+  "name": "turborepo-background-tui-issue",
+  "description": "Repro: TUI paints panes with libghostty's stock colors instead of the terminal theme.",
   "private": true,
+  "packageManager": "bun@1.3.14",
   "devDependencies": {
     "turbo": "^2.10.3-canary.8"
   },
